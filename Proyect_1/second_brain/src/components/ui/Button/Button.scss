@@ -1,0 +1,16 @@
+.button {
+  margin-top: 3rem;
+  padding: 1rem 2rem;
+  font-size: 1.3rem;
+  border-radius: 5rem;
+  background-color: #B3B2AE;
+  color: black;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+
+  &:hover {
+    background-color: #D5DBDB;
+    color: #333333;
+  }
+}

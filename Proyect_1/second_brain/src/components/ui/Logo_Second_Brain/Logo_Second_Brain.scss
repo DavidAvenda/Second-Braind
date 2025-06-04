@@ -1,0 +1,32 @@
+@use "./../../../styles/mixins" as m;
+
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  z-index: 1002;
+  text-decoration: none;
+
+  &_icon {
+    width: 3rem;
+    height: auto;
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.4));
+    transition: transform 0.3s ease;
+    &:hover { transform: scale(1.05); }
+  }
+
+  &_text {
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+    &:hover { color: var(--hover-color); }
+  }
+
+  @include m.respond-to(tablet) {
+    gap: 0.8rem;
+    &_icon { width: 2.5rem; }
+    &_text { font-size: 0.8rem; }
+  }
+}

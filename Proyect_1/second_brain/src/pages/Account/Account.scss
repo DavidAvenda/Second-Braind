@@ -1,0 +1,127 @@
+@use "./../../styles/mixins" as m;
+
+// --- ESTILOS PARA EL LAYOUT DE PÁGINA CON SIDEBAR ---
+// (Estos deberían estar en un archivo global si usas este layout en más páginas)
+.page-layout-with-sidebar {
+  display: flex;
+  height: calc(107vh - 4rem); // Asume Navbar de 4rem
+}
+
+.page-layout__main-content {
+  flex-grow: 1;
+  overflow-y: auto;
+  height: 100%;
+  background-color: var(--content-area-bg, #f4f6f8);
+  padding: 1.5rem; // Padding general para el área de contenido
+
+  @include m.respond-to(tablet) {
+    padding: 1rem;
+  }
+  @include m.respond-to(mobile_l) {
+    padding: 0.75rem;
+  }
+}
+// --- FIN ESTILOS DE LAYOUT GLOBAL ---
+
+
+// --- ESTILOS PARA EL CONTENIDO ESPECÍFICO DE ACCOUNT PAGE ---
+.account-page {
+  display: flex;        // Para centrar la tarjeta de cuenta
+  justify-content: center; // Para centrar la tarjeta de cuenta
+  align-items: flex-start; // Alinea la tarjeta arriba si hay espacio extra vertical
+  width: 100%;            // Ocupa el ancho del main-content
+  font-family: var(--font-family-main, sans-serif);
+}
+
+.account-page__card { // Anteriormente "wey"
+  background-color:#fff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  width: 100%; // Ocupa el ancho disponible
+  max-width: 600px; // Limita el ancho máximo de la tarjeta
+  box-sizing: border-box;
+
+  @include m.respond-to(tablet) {
+    padding: 1.5rem;
+  }
+  @include m.respond-to(mobile_l) {
+    padding: 1rem;
+    margin: 0.5rem 0; // Un poco de margen vertical en móviles pequeños
+    border-radius: 0; // Opcional: full width en móviles muy pequeños
+    box-shadow: none; // Opcional: sin sombra en móviles muy pequeños
+  }
+}
+
+.account-page__header {
+  margin-bottom: 1.5rem; // Reducido
+  padding-bottom: 1rem;
+  text-align: center; // El título de la cuenta puede estar centrado
+  border-bottom: 1px solid var(--border-light, #eee);
+}
+
+.account-page__title {
+  font-size: 2rem; // Reducido
+  color: var(--text-primary, #37352F);
+  font-weight: 600;
+  margin: 0;
+
+  @include m.respond-to(mobile_l) {
+    font-size: 1.7rem;
+  }
+}
+
+.account-page__form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.account-page__profile-picture-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem; // Reducido
+}
+
+.account-page__profile-img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--border-light, #ccc); // Borde más sutil
+}
+
+.account-page__form-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.account-page__label {
+  font-size: 0.85rem;
+  color: var(--text-secondary, #555);
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+}
+
+.account-page__input {
+  padding: 0.75rem;
+  border: 1px solid var(--border-light, #ccc);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  background: var(--input-bg, #f9f9f9);
+  color: var(--text-primary, #333);
+  box-sizing: border-box;
+  width: 100%;
+
+  &[readonly] {
+    background-color: var(--disabled-bg, #f0f0f0);
+    cursor: default;
+    color: var(--text-secondary, #666); // Color de texto para readonly
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--border-focus, #66afe9);
+    box-shadow: 0 0 0 2px rgba(var(--border-focus, #66afe9), 0.2);
+  }
+}

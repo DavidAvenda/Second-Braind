@@ -1,0 +1,129 @@
+.register-form {
+    width: 100%;
+    max-width: 20rem;
+    padding: 3rem;
+    background-color: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+
+    &__header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    &__logo {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: auto;
+
+    }
+
+    &__title {
+        font-size: 1.8rem;
+        font-weight: 600;
+    }
+
+    &__group {
+        margin-bottom: 1.5rem;
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__label {
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+    }
+
+    &__input {
+        padding: 0.75rem;
+        border: 1px solid #ccc;
+        border-radius: 5rem;
+        font-size: 1rem;
+
+        &:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+    }
+
+    &__error {
+        color: #d9534f;
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
+    }
+
+    &__button {
+        width: 100%;
+        padding: 0.75rem;
+        background-color: #ccc;
+        border: none;
+        border-radius: 5rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s;
+
+        &:hover {
+            background-color: #bbb;
+        }
+    }
+
+    &__separator {
+        text-align: center;
+        margin: 2rem 0;
+        position: relative;
+
+        span {
+            background-color: #fff;
+            padding: 0 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: #ccc;
+            z-index: 0;
+        }
+    }
+
+    &__google-btn {
+        border: "none";
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.75rem;
+        border: 1px solid #ccc;
+        border-radius: 0.5rem;
+        text-decoration: none;
+        color: #333;
+        background-color: #f9f9f9;
+        transition: background-color 0.2s;
+
+        &:hover {
+            background-color: #eee;
+        }
+    }
+
+    &__google-icon {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+.register-form__global-alert {
+  padding: 10px 15px;
+  margin-bottom: 20px; 
+  border-radius: 4px;
+  text-align: center;
+  font-weight: bold;
+  background-color: #d4edda; 
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}

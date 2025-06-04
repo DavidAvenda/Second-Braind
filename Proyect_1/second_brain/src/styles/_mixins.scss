@@ -1,0 +1,13 @@
+@use "sass:map";
+@use "./variables" as v; 
+
+@mixin respond-to($bp) {
+  $size: map.get(v.$breakpoints, $bp);
+  @if $size != null {
+    @media (max-width: $size) {
+      @content;
+    }
+  } @else {
+    @warn "Breakpoint ‘#{$bp}’ no encontrado en v.$breakpoints.";
+  }
+}

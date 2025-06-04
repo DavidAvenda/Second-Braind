@@ -1,0 +1,188 @@
+@use "./../../styles/mixins" as m;
+
+.section {
+  scroll-margin-top: 6rem;
+
+  &--home,
+  &--about {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 3rem;
+
+    @include m.respond-to(tablet) {
+      margin: 2rem auto;
+    }
+    @include m.respond-to(mobile_l) {
+      margin: 1.5rem auto;
+      flex-direction: column;
+    }
+  }
+
+  &--about {
+    
+    margin-bottom: 12rem;
+
+    @include m.respond-to(tablet) {
+      margin-bottom: 10rem;
+    }
+     @include m.respond-to(mobile_l) {
+      margin-bottom: 6rem;
+    }
+  }
+  &--pricing{
+    margin-bottom: 16rem;
+
+  }
+
+  &--contact {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    overflow: hidden;
+// erreglarlo     scroll-margin-top: 90rem ;
+
+    @include m.respond-to(tablet) {
+      justify-content: center;
+    }
+
+    .image_fond_contact {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+
+    }
+  }
+}
+
+.brain-image {
+  width: 100%;
+  height: 100%;
+  max-width: 50rem;
+  transition: transform 0.3s ease-in-out;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+
+  @include m.respond-to(tablet) {
+    max-width: 45rem;
+  }
+  @include m.respond-to(mobile_l) {
+    max-width: 90%;
+    margin: 1rem auto;
+  }
+}
+
+.divisions {
+  flex: 1;
+  margin: 4.5rem;
+
+  @include m.respond-to(tablet) {
+    margin: 4rem;
+  }
+  @include m.respond-to(mobile_l) {
+    margin: 1.5rem;
+  }
+   @include m.respond-to(mobile_s) {
+    margin: 1rem;
+  }
+}
+
+.paragraph_about {
+  font-size: 3rem;
+  font-weight: normal;
+  margin: 0.5rem;
+  text-align: left;
+
+  @include m.respond-to(tablet) {
+    font-size: 2.6rem;
+  }
+   @include m.respond-to(mobile_l) {
+    font-size: 2rem;
+  }
+   @include m.respond-to(mobile_s) {
+    font-size: 1.5rem;
+  }
+}
+
+.subtitle_about {
+  font-size: 3.5rem;
+  font-weight: normal;
+
+  @include m.respond-to(tablet) {
+    font-size: 3rem;
+  }
+  @include m.respond-to(mobile_l) {
+    font-size: 2.5rem;
+  }
+   @include m.respond-to(mobile_s) {
+    font-size: 2rem;
+  }
+}
+
+.list_about {
+  font-size: 1.8rem;
+  text-align: left;
+
+  @include m.respond-to(tablet) {
+    font-size: 1.6rem;
+  }
+  @include m.respond-to(mobile_l) {
+    font-size: 1.2rem;
+  }
+}
+
+.list_about_line {
+  list-style: none;
+  margin: 0.7rem;
+
+   @include m.respond-to(mobile_l) {
+    margin: 0.5rem;
+  }
+}
+
+.Arrow_list {
+  font-size: 2.4rem;
+  font-weight: 10000;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+
+  @include m.respond-to(tablet) {
+    font-size: 2rem;
+  }
+  @include m.respond-to(mobile_l) {
+    font-size: 1.8rem;
+  }
+}
+
+.title {
+  font-size: 5rem;
+  position: relative;
+  z-index: 1;
+
+  @include m.respond-to(tablet) {
+    font-size: 3rem;
+  }
+  @include m.respond-to(mobile_l) {
+    font-size: 2rem;
+  }
+  @include m.respond-to(mobile_s) {
+    font-size: 1.7rem;
+  }
+}
+
+.subtitle_home {
+  font-size: 1.8rem;
+  font-weight: normal;
+
+  @include m.respond-to(tablet) {
+    font-size: 1.6rem;
+  }
+  @include m.respond-to(mobile_l) {
+    font-size: 1.4rem;
+  }
+}

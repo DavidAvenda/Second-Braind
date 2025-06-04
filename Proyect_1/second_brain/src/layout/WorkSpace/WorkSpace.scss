@@ -1,0 +1,13 @@
+@use "./../../styles/mixins" as m;
+
+.workspace-container {
+  display: flex;
+  height: calc(110vh - 4rem);
+}
+
+.workspace-content-area {
+  flex: 1; 
+  padding: 1rem;
+  overflow-y: auto; 
+
+}

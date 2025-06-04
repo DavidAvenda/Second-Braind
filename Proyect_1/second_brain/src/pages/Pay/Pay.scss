@@ -1,0 +1,484 @@
+$color-primary: #007aff;
+$color-primary-light: lighten($color-primary, 35%);
+$color-primary-dark: darken($color-primary, 10%);
+
+$color-accent: #34c759;
+$color-error: #ff3b30;
+
+$color-text-primary: #1d1d1f;
+$color-text-secondary: #6e6e73;
+$color-text-tertiary: #8a8a8e;
+$color-text-on-primary: #ffffff;
+$color-text-on-accent: #ffffff;
+
+$color-background-page: #f2f2f7;
+$color-background-container: #ffffff;
+$color-background-input: #f2f2f7;
+
+$color-border: #d1d1d6;
+$color-border-focus: $color-primary;
+$color-divider: #e5e5ea;
+
+$font-family-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+$font-size-base: 16px;
+
+$spacing-unit: 8px;
+$spacing-xs: $spacing-unit * 0.5;
+$spacing-sm: $spacing-unit;
+$spacing-md: $spacing-unit * 2;
+$spacing-lg: $spacing-unit * 3;
+$spacing-xl: $spacing-unit * 4;
+$spacing-xxl: $spacing-unit * 6;
+
+$border-radius-sm: 4px;
+$border-radius-md: 8px;
+$border-radius-lg: 12px;
+$box-shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.06);
+$box-shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.1);
+
+$transition-duration: 0.2s;
+$transition-timing-function: ease-in-out;
+
+.pay-page-wrapper {
+  background-color: $color-background-page;
+  min-height: 100vh;
+  padding: $spacing-xl $spacing-md;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  font-family: $font-family-sans;
+  color: $color-text-primary;
+  font-size: $font-size-base;
+  line-height: 1.6;
+}
+
+.payment-container-card {
+  background-color: $color-background-container;
+  border-radius: $border-radius-lg;
+  box-shadow: $box-shadow-medium;
+  padding: $spacing-xl;
+  max-width: 600px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xl;
+}
+
+.text-main-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: $color-text-primary;
+  text-align: center;
+  margin-bottom: $spacing-sm;
+}
+
+.text-section-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+}
+
+.text-large-strong {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: $color-text-primary;
+}
+
+.text-body {
+  font-size: 1rem;
+  color: $color-text-secondary;
+  line-height: 1.6;
+}
+
+.text-body-strong {
+  font-size: 1rem;
+  font-weight: 500;
+  color: $color-text-primary;
+}
+
+.text-body-small {
+  font-size: 0.875rem;
+  color: $color-text-secondary;
+  line-height: 1.5;
+}
+
+.text-small-detail {
+  font-size: 0.75rem;
+  color: $color-text-tertiary;
+}
+
+.icon-general {
+  display: inline-block;
+  vertical-align: middle;
+  stroke-width: 2;
+}
+
+.order-summary-block {
+  padding: $spacing-md;
+  border-radius: $border-radius-md;
+  border: 1px solid $color-divider;
+}
+
+.order-summary-header {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-md;
+
+  .icon-order-summary {
+    color: $color-primary;
+  }
+}
+
+.order-summary-content {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.order-summary-item,
+.order-summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.order-summary-divider {
+  height: 1px;
+  background-color: $color-divider;
+  margin: $spacing-xs 0;
+}
+
+.plan-options-layout-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: $spacing-md;
+}
+
+.plan-option-card {
+  background-color: $color-background-container;
+  border: 1px solid $color-border;
+  border-radius: $border-radius-md;
+  padding: $spacing-md;
+  cursor: pointer;
+  transition: transform $transition-duration $transition-timing-function,
+    box-shadow $transition-duration $transition-timing-function,
+    border-color $transition-duration $transition-timing-function;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $box-shadow-medium;
+  }
+
+  &.is-selected {
+    border-color: $color-primary;
+    box-shadow: 0 0 0 2px $color-primary, $box-shadow-medium;
+  }
+
+  &.is-recommended {
+    border-color: $color-accent;
+
+    &.is-selected {
+      border-color: $color-primary;
+      box-shadow: 0 0 0 2px $color-primary, $box-shadow-medium;
+    }
+  }
+}
+
+.plan-option-recommended-badge {
+  position: absolute;
+  bottom: 1rem;
+  background-color: $color-accent;
+  color: $color-text-on-accent;
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $border-radius-sm;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+
+  .icon-tag-badge {
+    stroke-width: 2.5;
+  }
+}
+
+.plan-option-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: $spacing-md;
+}
+
+.plan-option-features-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0 0 $spacing-md 0;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+
+  .icon-feature-check {
+    color: $color-accent;
+    flex-shrink: 0;
+  }
+}
+
+.plan-option-select-indicator {
+  margin-top: auto;
+  padding-top: $spacing-sm;
+  height: 24px;
+  display: flex;
+  justify-content: flex-end;
+
+  .icon-selected-plan-check {
+    color: $color-primary;
+  }
+}
+
+.security-info-block {
+  background-color: transparent;
+  padding: $spacing-sm 0;
+  text-align: center;
+  border-top: 1px solid $color-divider;
+  border-bottom: 1px solid $color-divider;
+  margin: $spacing-md 0;
+}
+
+.security-info-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-sm;
+
+  .icon-shield-secure {
+    color: $color-text-secondary;
+    flex-shrink: 0;
+  }
+
+  .security-info-text {
+    color: $color-text-secondary;
+  }
+}
+
+.payment-methods-gallery {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: $spacing-md;
+
+  .payment-method-logo-placeholder {
+    font-family: $font-family-sans;
+    font-size: 0.875rem;
+    color: $color-text-tertiary;
+    border: 1px solid $color-divider;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $border-radius-sm;
+  }
+}
+
+.payment-details-form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.form-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+
+  &.is-row {
+    flex-direction: row;
+    gap: $spacing-md;
+
+    .form-field-container {
+      flex: 1;
+    }
+  }
+}
+
+.form-field-container {
+  position: relative;
+  display: flex;
+  flex-direction: column; 
+}
+
+.input-field {
+  flex: 1;
+  padding: $spacing-md ($spacing-md + $spacing-xs);
+  font-size: 1rem;
+  color: $color-text-primary;
+  background-color: $color-background-input;
+  border: 1px solid $color-border;
+  border-radius: $border-radius-md;
+  transition: border-color $transition-duration $transition-timing-function,
+    box-shadow $transition-duration $transition-timing-function;
+  box-sizing: border-box; 
+  &:not(:placeholder-shown)+.input-label-floating,
+  &:focus+.input-label-floating {
+    top: $spacing-xs;
+    font-size: 0.75rem;
+    color: $color-primary;
+    background-color: $color-background-input;
+    padding: 0 $spacing-xs;
+    margin-left: $spacing-sm;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $color-border-focus;
+  }
+
+  &[aria-invalid="true"] {
+    border-color: $color-error;
+
+    &:focus {
+      box-shadow: 0 0 0 3px rgba($color-error, 0.25);
+    }
+  }
+}
+
+.input-label-floating {
+  position: absolute;
+  left: $spacing-md;
+  top: 1.5rem;
+  transform: translateY(-50%);
+  font-size: 1rem;
+  color: $color-text-tertiary;
+  pointer-events: none;
+  transition: all $transition-duration $transition-timing-function;
+  background-color: transparent;
+  padding: 0 $spacing-xs;
+}
+
+.error-message-container {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  font-size: 0.875rem;
+  color: $color-error;
+  margin-top: $spacing-sm;
+
+  .icon-error {
+    color: $color-error;
+    flex-shrink: 0;
+  }
+
+  &.is-inline {
+    margin-top: $spacing-sm;
+  }
+}
+
+.form-input-group-error-row {
+  margin-top: $spacing-sm;
+  width: 100%;
+
+  &.is-placeholder {
+    height: 1.5em; // Approximately the height of an error message line
+    display: block; // Ensures it takes up space if it was flex before
+  }
+}
+
+.action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-sm;
+  padding: $spacing-md $spacing-lg;
+  font-family: $font-family-sans;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: $border-radius-md;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color $transition-duration $transition-timing-function,
+    border-color $transition-duration $transition-timing-function,
+    color $transition-duration $transition-timing-function,
+    transform $transition-duration $transition-timing-function,
+    box-shadow $transition-duration $transition-timing-function;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  &.is-primary {
+    background-color: $color-primary;
+    color: $color-text-on-primary;
+    box-shadow: $box-shadow-subtle;
+
+    &:hover:not(:disabled) {
+      background-color: $color-primary-dark;
+      transform: translateY(-2px);
+      box-shadow: $box-shadow-medium;
+    }
+
+    &:active:not(:disabled) {
+      transform: translateY(0);
+    }
+  }
+
+  &.is-secondary {
+    background-color: $color-background-container;
+    color: $color-primary;
+    border-color: $color-border;
+
+    &:hover:not(:disabled) {
+      border-color: $color-primary;
+    }
+  }
+
+  &.is-full-width {
+    width: 100%;
+  }
+
+  .icon-loader {
+    &.is-spinning {
+      animation: spin 1s linear infinite;
+    }
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.payment-success-message-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: $spacing-xxl $spacing-md;
+
+  .icon-success-main-check {
+    color: $color-accent;
+    margin-bottom: $spacing-lg;
+  }
+
+  .success-title {
+    margin-bottom: $spacing-md;
+  }
+
+  .success-message {
+    max-width: 400px;
+    margin-bottom: $spacing-xl;
+  }
+}
